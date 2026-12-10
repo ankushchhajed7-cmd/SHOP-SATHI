@@ -1216,19 +1216,42 @@ function pointsList() {
 
 /* ---------------- v1.5.1: simple points calculator (% + amount = points) ---------------- */
 function pointsCalc() {
+  // v1.5.6: 2 tareeke — 🎁 Gift ki keemat → kitne points rakhein (default)  |  ₹ Kharidi → kitne points
   const pct0 = B.shop.pointsMode === 'fixed' ? '' : String(B.shop.percent || '');
+  const num = (id, label, val, ph) => '<label class="f">' + label + '<input class="inp" id="' + id + '" type="number" inputmode="decimal" step="any" min="0" value="' + esc(val) + '" placeholder="' + ph + '"></label>';
   const s = SS.sheet(t('calc_title'),
-    '<label class="f">' + t('calc_pct') + '<input class="inp" id="kp" type="number" inputmode="decimal" step="any" min="0" value="' + esc(pct0) + '" placeholder="0.35"></label>' +
-    '<label class="f">' + t('calc_amt') + '<input class="inp" id="ka" type="number" inputmode="decimal" step="any" min="0" placeholder="100000"></label>' +
+    '<div class="chips"><button class="chip on" data-cm="gift">🎁 ' + t('calc_m_gift') + '</button><button class="chip" data-cm="amt">₹ ' + t('calc_m_amt') + '</button></div>' +
+    '<div id="kg">' + num('gc', t('calc_gcost'), '', '5000') + num('gr', t('calc_gret'), '5', '5') + '<div class="small muted" style="margin-top:-4px">' + t('calc_gret_help') + '</div></div>' +
+    '<div id="ka_wrap" class="hidden">' + num('ka', t('calc_amt'), '', '100000') + '</div>' +
+    num('kp', t('calc_pct'), pct0, '0.35') +
     '<div class="okbox center" id="kr" style="font-size:16px"></div>');
-  const p = s.el.querySelector('#kp'), a = s.el.querySelector('#ka'), r = s.el.querySelector('#kr');
+  const $ = (q) => s.el.querySelector(q);
+  let mode = 'gift';
+  const r2 = (x, d) => Math.round(x * Math.pow(10, d)) / Math.pow(10, d);
   const calc = () => {
-    const pc = Number(p.value) || 0, am = Number(a.value) || 0;
-    const pts = Math.round(am * pc / 100 * 10000) / 10000;
-    r.innerHTML = '<div class="small muted">' + SS.fmtRs(am) + ' × ' + pc + '%</div><b style="font-size:32px;line-height:1.2">' + SS.fmtPts(pts) + '</b><div>' + t('points') + '</div>';
+    const pc = Number($('#kp').value) || 0;
+    if (mode === 'gift') {
+      const cost = Number($('#gc').value) || 0, ret = Number($('#gr').value) || 0;
+      const buy = ret > 0 ? cost / (ret / 100) : 0;
+      const pts = r2(buy * pc / 100, 2);
+      $('#kr').innerHTML = '<div>' + t('calc_need_buy') + ' <b>' + SS.fmtRs(Math.round(buy)) + '</b></div>' +
+        '<div class="small muted" style="margin-top:6px">' + t('calc_keep') + '</div><b style="font-size:32px;line-height:1.2">' + SS.fmtPts(pts) + '</b><div>' + t('points') + '</div>' +
+        '<div class="small muted" style="margin-top:6px">' + SS.fmtRs(cost) + ' ÷ ' + ret + '% = ' + SS.fmtRs(Math.round(buy)) + ' × ' + pc + '% = ' + SS.fmtPts(pts) + '</div>';
+    } else {
+      const am = Number($('#ka').value) || 0;
+      const pts = r2(am * pc / 100, 4);
+      $('#kr').innerHTML = '<div class="small muted">' + SS.fmtRs(am) + ' × ' + pc + '%</div><b style="font-size:32px;line-height:1.2">' + SS.fmtPts(pts) + '</b><div>' + t('points') + '</div>';
+    }
   };
-  p.oninput = calc; a.oninput = calc; calc();
-  setTimeout(() => (pct0 ? a : p).focus(), 50);
+  ['#gc', '#gr', '#ka', '#kp'].forEach((q) => ($(q).oninput = calc));
+  s.el.querySelectorAll('[data-cm]').forEach((b) => (b.onclick = () => {
+    mode = b.dataset.cm;
+    s.el.querySelectorAll('[data-cm]').forEach((x) => x.classList.toggle('on', x === b));
+    $('#kg').classList.toggle('hidden', mode !== 'gift'); $('#ka_wrap').classList.toggle('hidden', mode !== 'amt');
+    calc(); (mode === 'gift' ? $('#gc') : $('#ka')).focus();
+  }));
+  calc();
+  setTimeout(() => $('#gc').focus(), 50);
 }
 
 /* ---------------- Sandesh (v1.5.0): customer ko message — app khulte hi ek baar popup ---------------- */
