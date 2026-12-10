@@ -37,6 +37,8 @@
   ['calc_sub', '% aur amount daalo → kitne points', '% और अमाउंट डालो → कितने पॉइंट्स', '% आणि रक्कम टाका → किती पॉइंट्स', 'Enter % and amount → points'],
   ['calc_pct', 'Percentage (%)', 'प्रतिशत (%)', 'टक्के (%)', 'Percentage (%)'],
   ['calc_amt', 'Amount (₹)', 'अमाउंट (₹)', 'रक्कम (₹)', 'Amount (₹)'],
+  ['refresh_app', 'Refresh — naya version', 'रिफ्रेश — नया वर्ज़न', 'रिफ्रेश — नवीन आवृत्ती', 'Refresh — latest version'],
+  ['refreshing', 'Naya version laa rahe hain…', 'नया वर्ज़न ला रहे हैं…', 'नवीन आवृत्ती आणत आहोत…', 'Loading latest version…'],
   ['calc_m_gift', 'Gift → Points', 'गिफ्ट → पॉइंट्स', 'गिफ्ट → पॉइंट्स', 'Gift → Points'],
   ['calc_m_amt', 'Kharidi → Points', 'खरीदी → पॉइंट्स', 'खरेदी → पॉइंट्स', 'Purchase → Points'],
   ['calc_gcost', 'Gift ki keemat (₹)', 'गिफ्ट की कीमत (₹)', 'गिफ्टची किंमत (₹)', 'Gift cost (₹)'],

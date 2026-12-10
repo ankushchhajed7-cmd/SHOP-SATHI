@@ -19,6 +19,7 @@ Firebase project: shopsathi-25794 · Super Admin: 9765838383 · Backup repo (pri
 - v1.5.4 (17 Nov 2026) — Customer app: member.blocked → poori app ki jagah block screen (Call/WhatsApp dukaan, Logout, doosri dukaan). Ankush ne sirf point 1 chuna — kaaran likhna, rules-level rok abhi nahi (baad mein chahein to).
 - v1.5.5 (17 Nov 2026) — Block screen text: monthly target poora nahi kiya isliye block (Ankush ki maang; "X ne block kiya" nahi dikhana).
 - v1.5.6 (10 Dec 2026) — Calculator: Gift → Points (default; gift cost ÷ return% = zaroori kharidi × points% = points) + Kharidi → Points tab. Return% default 5%.
+- v1.5.7 (10 Dec 2026) — Business header: 🔄 Refresh (SS.hardRefresh: SW unregister + caches clear + reload) + version chip; Login screen par bhi Refresh + version.
 
 ## Settings / decisions
 - Free plan nahi; har dukaan admin approve ya activation code se. Customer app hamesha free.
