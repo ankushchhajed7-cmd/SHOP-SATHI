@@ -1,5 +1,5 @@
-/* ShopSathi business service worker — v1.5.7 (network-first, offline cache) */
-const CACHE = 'ss-business-v1.5.7';
+/* ShopSathi business service worker — v1.5.8 (network-first, offline cache) */
+const CACHE = 'ss-business-v1.5.8';
 const CORE = ['./', './index.html', './manifest.json', '../shared/theme.css', '../shared/config.js', '../shared/i18n.js', '../shared/common.js', '../icons/biz-192.png', '../icons/biz-512.png'];
 const CDN = /^https:\/\/(www\.gstatic\.com\/firebasejs|cdnjs\.cloudflare\.com|unpkg\.com|fonts\.googleapis\.com|fonts\.gstatic\.com)\//;
 
@@ -18,7 +18,8 @@ self.addEventListener('fetch', (e) => {
   const same = new URL(r.url).origin === location.origin;
   if (!same && !CDN.test(r.url)) return; // Firebase data calls ko SW nahi chhoota
   e.respondWith(
-    fetch(r).then((res) => {
+    // v1.5.8: apni files hamesha server se taaza (browser ka 10-min purana cache nahi)
+    fetch(same ? new Request(r.url, { cache: 'no-cache', credentials: 'same-origin' }) : r).then((res) => {
       if (res && (res.ok || res.type === 'opaque')) { const cp = res.clone(); caches.open(CACHE).then((c) => c.put(r, cp)); }
       return res;
     }).catch(() => caches.match(r, { ignoreSearch: same }).then((m) => m || (r.mode === 'navigate' ? caches.match('./index.html') : undefined)))
