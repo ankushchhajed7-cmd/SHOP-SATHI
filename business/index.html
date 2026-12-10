@@ -75,7 +75,8 @@ function renderAuth(mode) {
     '<div class="authwrap"><div class="authhdr">' + SS.logo(88) + SS.wordmark(34) +
     '<div style="font-weight:700;color:#33373C">' + t('biz_tagline') + '</div></div>' +
     '<main class="page" style="padding-bottom:30px">' +
-    '<div class="row"><span class="muted">' + ic('lang') + '</span>' + SS.langSelect('lang') + '</div>' +
+    '<div class="row"><span class="muted">' + ic('lang') + '</span>' + SS.langSelect('lang') + '<button class="iconbtn" onclick="SS.hardRefresh()" aria-label="' + t('refresh_app') + '" title="' + t('refresh_app') + '">' + ic('refresh') + '</button></div>' +
+    '<div class="small muted center">ShopSathi v' + SS.VERSION + '</div>' +
     '<div class="seg"><button class="' + (mode === 'login' ? 'on' : '') + '" data-m="login">' + t('login') + '</button><button class="' + (mode === 'signup' ? 'on' : '') + '" data-m="signup">' + t('new_shop_account') + '</button></div>' +
     '<form id="af" class="col">' +
     (mode === 'signup' ? '<label class="f">' + t('owner_name') + '<input class="inp" id="nm" autocomplete="name" required></label>' : '') +
@@ -387,8 +388,9 @@ function navHTML() {
 }
 function topRow() {
   return '<div class="top">' + (B.shop.logo ? '<img alt="" src="' + B.shop.logo + '" style="width:40px;height:40px;border-radius:10px;object-fit:cover;border:1px solid #D9A833">' : SS.logo(40)) +
-    '<div class="brand"><b><span>Shop</span>Sathi</b><small>' + esc(B.shop.name) + (B.role === 'staff' ? '<span class="rolebadge">' + t('staff') + '</span>' : '') + '</small></div>' +
-    '<button class="iconbtn" data-tab="bills" aria-label="' + t('pending_bills') + '">' + ic('bell') + (B.pending.length ? '<span class="dot">' + B.pending.length + '</span>' : '') + '</button></div>';
+    '<div class="brand"><b><span>Shop</span>Sathi <span class="verchip">v' + SS.VERSION + '</span></b><small>' + esc(B.shop.name) + (B.role === 'staff' ? '<span class="rolebadge">' + t('staff') + '</span>' : '') + '</small></div>' +
+    '<div style="display:flex;gap:8px"><button class="iconbtn" onclick="SS.hardRefresh()" aria-label="' + t('refresh_app') + '" title="' + t('refresh_app') + ' · v' + SS.VERSION + '">' + ic('refresh') + '</button>' +
+    '<button class="iconbtn" data-tab="bills" aria-label="' + t('pending_bills') + '">' + ic('bell') + (B.pending.length ? '<span class="dot">' + B.pending.length + '</span>' : '') + '</button></div></div>';
 }
 function sub(title, right) {
   return '<div class="subhdr"><button class="iconbtn" id="back" aria-label="' + t('back') + '">' + ic('back') + '</button><h2 class="ellipsis">' + esc(title) + '</h2>' + (right || '') + '</div>';

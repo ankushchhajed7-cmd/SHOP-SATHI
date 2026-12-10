@@ -11,7 +11,7 @@
 (function () {
   'use strict';
   const SS = (window.SS = window.SS || {});
-  SS.VERSION = '1.5.6';
+  SS.VERSION = '1.5.7';
   const CFG = window.SS_CONFIG || {};
   SS.CFG = CFG;
 
@@ -321,6 +321,14 @@
       finally { SS.busy(false); }
     };
     setTimeout(() => $('#cp0').focus(), 50);
+  };
+  /* v1.5.7: Refresh — purana cache hata kar naya version laao (data safe, login bana rehta hai) */
+  SS.hardRefresh = async function () {
+    try { SS.toast && SS.toast(SS.t('refreshing'), 'ok'); } catch (e) {}
+    try { if (navigator.serviceWorker) { const regs = await navigator.serviceWorker.getRegistrations(); await Promise.all(regs.map((r) => r.unregister())); } } catch (e) {}
+    try { if (window.caches) { const ks = await caches.keys(); await Promise.all(ks.map((k) => caches.delete(k))); } } catch (e) {}
+    const u = new URL(location.href); u.searchParams.set('r', Date.now());
+    location.replace(u.toString());
   };
   SS.zoom = function (src) {
     const z = document.createElement('div');
