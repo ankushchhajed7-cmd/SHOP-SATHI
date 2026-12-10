@@ -34,7 +34,7 @@
   ['pl_share', 'Share', 'शेयर', 'शेअर', 'Share'],
   // ---------- v1.5.1: calculator ----------
   ['calc_title', 'Points Calculator', 'पॉइंट्स कैलकुलेटर', 'पॉइंट्स कॅल्क्युलेटर', 'Points Calculator'],
-  ['calc_sub', '% aur amount daalo → kitne points', '% और अमाउंट डालो → कितने पॉइंट्स', '% आणि रक्कम टाका → किती पॉइंट्स', 'Enter % and amount → points'],
+  ['calc_sub', 'Gift ki keemat → kitne points · % + amount → points', 'गिफ्ट की कीमत → कितने पॉइंट्स · % + अमाउंट → पॉइंट्स', 'गिफ्टची किंमत → किती पॉइंट्स · % + रक्कम → पॉइंट्स', 'Gift cost → points needed · % + amount → points'],
   ['calc_pct', 'Percentage (%)', 'प्रतिशत (%)', 'टक्के (%)', 'Percentage (%)'],
   ['calc_amt', 'Amount (₹)', 'अमाउंट (₹)', 'रक्कम (₹)', 'Amount (₹)'],
   ['refresh_app', 'Refresh — naya version', 'रिफ्रेश — नया वर्ज़न', 'रिफ्रेश — नवीन आवृत्ती', 'Refresh — latest version'],
