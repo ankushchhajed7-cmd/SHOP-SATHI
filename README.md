@@ -1,4 +1,4 @@
-# ShopSathi v1.5.8 — har bill par reward points
+# ShopSathi v1.5.9 — har bill par reward points
 
 Kisi bhi dukaan (kirana, medical, kapde…) ke liye reward points app:
 customer bill ki photo upload karta hai → dukaandar check karke approve karta hai → points judte hain → points se gift.
@@ -88,6 +88,7 @@ LICENSE               © Ankush New Vision — bina ijazat copy/bechna mana
 `users/{uid}` · `shops/{code}` · `shops/{code}/members/{mobile}` (+ `notifs`) · `bills` · `photos` · `gifts` · `redemptions` · `ledger`
 
 ## Changelog
+- **v1.5.9 (10 Dec 2026)** — Gift → Points calculator aasaan: sirf gift ki keemat + % → points = keemat (1 point = ₹1) aur customer ko kitni kharidi karni hogi (keemat ÷ %). "Gift value %" wala box hata diya.
 - **v1.5.8 (10 Dec 2026)** — Teeno apps ka service worker ab apni files hamesha server se taaza laata hai (browser ka ~10 min purana cache nahi) — update turant dikhega. Calculator ka subtitle: gift ki keemat → points.
 - **v1.5.7 (10 Dec 2026)** — Business app ke upar **🔄 Refresh** button (bell ke bagal mein) + naam ke saath version (v1.5.7); Login screen par bhi Refresh. Dabane par purana cache hat kar naya version khulta hai — data aur login safe.
 - **v1.5.6 (10 Dec 2026)** — Points Calculator mein naya **🎁 Gift → Points**: gift ki keemat (₹) + kharidi ka kitna % gift mein dena hai + points % → customer ko kitni kharidi karni hogi aur gift par kitne points rakhein (jaise ₹5,000 ÷ 5% = ₹1,00,000 × 0.35% = 350 points). Purana "Kharidi → Points" bhi saath mein.

@@ -1223,7 +1223,7 @@ function pointsCalc() {
   const num = (id, label, val, ph) => '<label class="f">' + label + '<input class="inp" id="' + id + '" type="number" inputmode="decimal" step="any" min="0" value="' + esc(val) + '" placeholder="' + ph + '"></label>';
   const s = SS.sheet(t('calc_title'),
     '<div class="chips"><button class="chip on" data-cm="gift">🎁 ' + t('calc_m_gift') + '</button><button class="chip" data-cm="amt">₹ ' + t('calc_m_amt') + '</button></div>' +
-    '<div id="kg">' + num('gc', t('calc_gcost'), '', '5000') + num('gr', t('calc_gret'), '5', '5') + '<div class="small muted" style="margin-top:-4px">' + t('calc_gret_help') + '</div></div>' +
+    '<div id="kg">' + num('gc', t('calc_gcost'), '', '1500') + '</div>' +
     '<div id="ka_wrap" class="hidden">' + num('ka', t('calc_amt'), '', '100000') + '</div>' +
     num('kp', t('calc_pct'), pct0, '0.35') +
     '<div class="okbox center" id="kr" style="font-size:16px"></div>');
@@ -1233,19 +1233,19 @@ function pointsCalc() {
   const calc = () => {
     const pc = Number($('#kp').value) || 0;
     if (mode === 'gift') {
-      const cost = Number($('#gc').value) || 0, ret = Number($('#gr').value) || 0;
-      const buy = ret > 0 ? cost / (ret / 100) : 0;
-      const pts = r2(buy * pc / 100, 2);
-      $('#kr').innerHTML = '<div>' + t('calc_need_buy') + ' <b>' + SS.fmtRs(Math.round(buy)) + '</b></div>' +
-        '<div class="small muted" style="margin-top:6px">' + t('calc_keep') + '</div><b style="font-size:32px;line-height:1.2">' + SS.fmtPts(pts) + '</b><div>' + t('points') + '</div>' +
-        '<div class="small muted" style="margin-top:6px">' + SS.fmtRs(cost) + ' ÷ ' + ret + '% = ' + SS.fmtRs(Math.round(buy)) + ' × ' + pc + '% = ' + SS.fmtPts(pts) + '</div>';
+      // v1.5.9: 1 point = ₹1 → gift ki keemat jitne points; kharidi = keemat ÷ %
+      const cost = Number($('#gc').value) || 0;
+      const pts = r2(cost, 2), buy = pc > 0 ? cost / (pc / 100) : 0;
+      $('#kr').innerHTML = '<div class="small muted">' + t('calc_keep') + '</div><b style="font-size:32px;line-height:1.2">' + SS.fmtPts(pts) + '</b><div>' + t('points') + ' <span class="small muted">(1 point = ₹1)</span></div>' +
+        '<div style="margin-top:10px">' + t('calc_need_buy') + ' <b>' + SS.fmtRs(Math.round(buy)) + '</b></div>' +
+        '<div class="small muted" style="margin-top:4px">' + SS.fmtRs(Math.round(buy)) + ' × ' + pc + '% = ' + SS.fmtPts(pts) + ' points</div>';
     } else {
       const am = Number($('#ka').value) || 0;
       const pts = r2(am * pc / 100, 4);
       $('#kr').innerHTML = '<div class="small muted">' + SS.fmtRs(am) + ' × ' + pc + '%</div><b style="font-size:32px;line-height:1.2">' + SS.fmtPts(pts) + '</b><div>' + t('points') + '</div>';
     }
   };
-  ['#gc', '#gr', '#ka', '#kp'].forEach((q) => ($(q).oninput = calc));
+  ['#gc', '#ka', '#kp'].forEach((q) => ($(q).oninput = calc));
   s.el.querySelectorAll('[data-cm]').forEach((b) => (b.onclick = () => {
     mode = b.dataset.cm;
     s.el.querySelectorAll('[data-cm]').forEach((x) => x.classList.toggle('on', x === b));

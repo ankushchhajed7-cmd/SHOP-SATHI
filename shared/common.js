@@ -11,7 +11,7 @@
 (function () {
   'use strict';
   const SS = (window.SS = window.SS || {});
-  SS.VERSION = '1.5.8';
+  SS.VERSION = '1.5.9';
   const CFG = window.SS_CONFIG || {};
   SS.CFG = CFG;
 

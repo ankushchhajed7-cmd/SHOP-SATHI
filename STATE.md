@@ -21,6 +21,7 @@ Firebase project: shopsathi-25794 · Super Admin: 9765838383 · Backup repo (pri
 - v1.5.6 (10 Dec 2026) — Calculator: Gift → Points (default; gift cost ÷ return% = zaroori kharidi × points% = points) + Kharidi → Points tab. Return% default 5%.
 - v1.5.7 (10 Dec 2026) — Business header: 🔄 Refresh (SS.hardRefresh: SW unregister + caches clear + reload) + version chip; Login screen par bhi Refresh + version.
 - v1.5.8 (10 Dec 2026) — SW fetch same-origin with cache:'no-cache' (Pages max-age 600 ki wajah se purana index.html + naya common.js mix ho raha tha). Calculator subtitle update.
+- v1.5.9 (10 Dec 2026) — Gift calc: 1 point = ₹1 maan kar (Ankush ke gift levels isi hisaab se: 300 pts ≈ ₹300 gift). Points = gift keemat; kharidi = keemat ÷ points%. Return% box hataya (confusing tha).
 
 ## Settings / decisions
 - Free plan nahi; har dukaan admin approve ya activation code se. Customer app hamesha free.
