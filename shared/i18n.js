@@ -37,6 +37,13 @@
   ['calc_sub', '% aur amount daalo → kitne points', '% और अमाउंट डालो → कितने पॉइंट्स', '% आणि रक्कम टाका → किती पॉइंट्स', 'Enter % and amount → points'],
   ['calc_pct', 'Percentage (%)', 'प्रतिशत (%)', 'टक्के (%)', 'Percentage (%)'],
   ['calc_amt', 'Amount (₹)', 'अमाउंट (₹)', 'रक्कम (₹)', 'Amount (₹)'],
+  ['calc_m_gift', 'Gift → Points', 'गिफ्ट → पॉइंट्स', 'गिफ्ट → पॉइंट्स', 'Gift → Points'],
+  ['calc_m_amt', 'Kharidi → Points', 'खरीदी → पॉइंट्स', 'खरेदी → पॉइंट्स', 'Purchase → Points'],
+  ['calc_gcost', 'Gift ki keemat (₹)', 'गिफ्ट की कीमत (₹)', 'गिफ्टची किंमत (₹)', 'Gift cost (₹)'],
+  ['calc_gret', 'Kharidi ka kitna % gift mein dena hai (%)', 'खरीदी का कितना % गिफ्ट में देना है (%)', 'खरेदीच्या किती % गिफ्टमध्ये द्यायचे (%)', 'Gift value as % of purchase (%)'],
+  ['calc_gret_help', 'Jaise 5% = ₹1,00,000 ki kharidi par ₹5,000 ka gift', 'जैसे 5% = ₹1,00,000 की खरीदी पर ₹5,000 का गिफ्ट', 'उदा. 5% = ₹1,00,000 खरेदीवर ₹5,000 चे गिफ्ट', 'E.g. 5% = ₹5,000 gift on ₹1,00,000 purchase'],
+  ['calc_need_buy', 'Customer ko kharidi karni hogi:', 'ग्राहक को खरीदी करनी होगी:', 'ग्राहकाला खरेदी करावी लागेल:', 'Customer must buy:'],
+  ['calc_keep', 'Is gift par itne points rakhein', 'इस गिफ्ट पर इतने पॉइंट्स रखें', 'या गिफ्टवर इतके पॉइंट्स ठेवा', 'Set this gift at'],
   // ---------- v1.5.0: sandesh ----------
   ['msg_menu', 'Customers ko sandesh', 'ग्राहकों को संदेश', 'ग्राहकांना संदेश', 'Message customers'],
   ['msg_menu_sub', 'app khulte hi ek baar popup · padha ya nahi', 'ऐप खुलते ही एक बार पॉपअप · पढ़ा या नहीं', 'ॲप उघडताच एकदा पॉपअप · वाचला की नाही', 'one-time popup on app open · read status'],
